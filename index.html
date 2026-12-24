@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F5C5C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Somaliland Travel Assist">
+<meta name="description" content="Prototype: safe airport pickup, trusted local drivers, verified apartments and selected hotels in Hargeisa and Berbera.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5C5C'/%3E%3Ccircle cx='44' cy='20' r='9' fill='%23C8922E'/%3E%3Cpath d='M6 50 L24 26 L36 40 L44 32 L58 50 Z' fill='%23FBF8F3'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5C5C'/%3E%3Ccircle cx='44' cy='20' r='9' fill='%23C8922E'/%3E%3Cpath d='M6 50 L24 26 L36 40 L44 32 L58 50 Z' fill='%23FBF8F3'/%3E%3C/svg%3E">
+<title>Somaliland Travel Assist – Prototype</title>
+<style>
+:root{
+  --bg:#FBF8F3;
+  --surface:#FFFFFF;
+  --ink:#1A2426;
+  --muted:#3F4C4E;
+  --primary:#0F5C5C;
+  --primary-dark:#0A4444;
+  --primary-soft:#E6F1EF;
+  --gold:#C8922E;
+  --gold-dark:#8A6114;
+  --gold-soft:#FBF1DD;
+  --border:#E8E0D2;
+  --shadow:0 1px 2px rgba(26,36,38,.05),0 12px 30px rgba(26,36,38,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+svg{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 20px}
+section,header{scroll-margin-top:76px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-0.015em}
+button{font:inherit}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(251,248,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--primary-dark);text-decoration:none;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem;letter-spacing:.02em;flex:none}
+.nav-links{display:none;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--primary)}
+.lang-switch{display:flex;align-items:center;gap:2px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:3px;flex:none}
+.lang-opt{border:0;background:transparent;color:var(--ink);font-weight:700;font-size:.9rem;padding:6px 10px;border-radius:999px;cursor:pointer;min-width:38px}
+.lang-opt:hover{background:var(--primary-soft)}
+.lang-opt.active,.lang-opt.active:hover{background:var(--primary);color:#fff}
+.lang-sep{color:#6B7678;font-size:.85rem}
+
+/* Demo notice */
+.demo-banner{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--gold-soft);color:var(--ink);border-bottom:1px solid #EBDDBE;padding:9px 16px;font-size:.88rem;font-weight:600;text-align:center}
+.demo-badge{background:var(--primary);color:#fff;padding:2px 10px;border-radius:999px;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,#F6EFE2 0%,var(--bg) 100%);padding:48px 0 44px;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);color:var(--primary-dark);font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.5rem);font-weight:850;color:var(--ink)}
+.hero h1 span{color:var(--primary)}
+.hero-sub{font-size:1.08rem;color:var(--muted);max-width:36em;margin:18px 0 26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;color:var(--ink);font-weight:600;font-size:.92rem}
+.hero-points li{display:flex;align-items:center;gap:7px}
+.hero-points li::before{content:"✓";color:var(--primary);font-weight:900}
+.hero-visual{position:relative}
+.hero-art{width:100%;height:auto;display:block;border-radius:24px;box-shadow:var(--shadow)}
+.float-chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);padding:8px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(10,68,68,.18);font-size:.86rem;font-weight:700;border:1px solid var(--border)}
+.float-chip b{color:var(--primary-dark)}
+.float-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.float-chip-1{top:16px;left:14px}
+.float-chip-2{bottom:16px;right:14px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:2px solid transparent;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(15,92,92,.25)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:#fff;border-color:var(--primary);color:var(--primary-dark)}
+.btn-outline:hover{background:var(--primary-soft)}
+.btn-card{background:var(--primary-soft);color:var(--primary-dark);border-color:transparent;margin-top:auto;width:100%}
+.btn-card:hover{background:var(--primary);color:#fff}
+.btn-card::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Sections */
+.section{padding:52px 0}
+.section.alt{background:#F6F1E7;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.sec-kicker{align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark)}
+.main-badge{display:inline-block;margin-left:8px;background:var(--gold);color:#1A2426;padding:2px 9px;border-radius:999px;font-size:.7rem;letter-spacing:.05em}
+.section h2{font-size:clamp(1.5rem,3.2vw,2.05rem);font-weight:800;color:var(--ink)}
+.section-sub{color:var(--muted);max-width:64ch;font-size:1rem}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(26,36,38,.06),0 18px 40px rgba(26,36,38,.12)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--primary);color:#fff;flex:none}
+.card-icon.icon-gold{background:var(--gold-soft);color:var(--gold-dark);border:1px solid #EBDDBE}
+.card-icon svg{width:26px;height:26px}
+.card h3{font-size:1.12rem;font-weight:750;color:var(--ink)}
+.card>p{color:var(--muted);font-size:.96rem}
+.price-line{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px;flex-wrap:wrap}
+.price-value{font-weight:850;color:var(--primary-dark);font-size:1.3rem}
+.price-unit{color:var(--muted);font-weight:600;font-size:.9rem}
+.price-tag{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5E4208;background:var(--gold-soft);border:1px solid #E3CC9A;padding:2px 8px;border-radius:999px}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.card-meta span{font-size:.82rem;font-weight:600;color:var(--ink);background:#F4EFE6;border:1px solid var(--border);padding:3px 10px;border-radius:999px}
+.hotel-badge{align-self:flex-start;background:var(--gold-soft);color:#5E4208;border:1px solid #E3CC9A;padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:800}
+.city-pill{font-size:.8rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:3px 10px;border-radius:999px}
+
+/* Steps */
+.steps-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.step-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:850;font-size:1.15rem;margin-bottom:6px}
+.step-card h3{font-size:1.1rem;font-weight:750}
+.step-card p{color:var(--muted)}
+
+/* Form */
+.form-wrap{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+.booking-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:grid;gap:16px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-weight:700;color:var(--ink);font-size:.94rem}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:12px 14px;border:1.5px solid #CFC5B3;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.form-field textarea{min-height:92px;resize:vertical}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#5B6769;opacity:1}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:3px solid rgba(15,92,92,.28);outline-offset:1px;border-color:var(--primary)}
+.form-submit{width:100%}
+.preview-col{display:flex;flex-direction:column;gap:12px}
+.wa-preview{display:none;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);background:#ECE5DD}
+.wa-preview.show{display:block}
+.wa-header{background:#075E54;color:#fff;padding:11px 14px;display:flex;align-items:center;gap:10px;font-weight:700}
+.wa-avatar{width:32px;height:32px;border-radius:50%;background:#fff;color:#075E54;display:grid;place-items:center;font-weight:900;font-size:.75rem}
+.wa-chat{padding:16px;background-color:#E5DDD5;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.wa-bubble{position:relative;margin-left:auto;max-width:92%;background:#DCF8C6;color:#12251F;padding:12px 14px 8px;border-radius:12px 0 12px 12px;white-space:pre-line;font-size:.93rem;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wa-time{display:block;text-align:right;font-size:.72rem;color:#3F5B4A;margin-top:4px}
+.form-note{color:var(--muted);font-size:.88rem;font-weight:600}
+.preview-placeholder{border:2px dashed #CFC5B3;border-radius:16px;padding:26px 20px;text-align:center;color:var(--muted);font-weight:600;background:rgba(255,255,255,.5)}
+.preview-placeholder.hidden{display:none}
+
+/* Footer */
+.footer{background:var(--primary-dark);color:#fff;padding:40px 0;margin-top:10px}
+.footer-inner{display:flex;flex-direction:column;gap:8px}
+.footer .brand{color:#fff}
+.footer p{color:#EAF3F2;font-size:.94rem}
+.footer .gold{color:#F1D38F;font-weight:700}
+
+@media (max-width:520px){
+  .nav-inner{gap:8px}
+  .brand{gap:7px}
+  .brand-mark{width:30px;height:30px;font-size:.78rem}
+  .brand-text{font-size:.92rem}
+  .lang-opt{padding:6px 8px;min-width:32px;font-size:.85rem}
+  .container{padding:0 16px}
+  .brand-text{font-size:.98rem}
+  .hero-actions .btn{width:100%}
+  .float-chip{font-size:.8rem;padding:7px 11px}
+}
+@media (min-width:720px){
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid{grid-template-columns:repeat(3,1fr)}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:960px){
+  .nav-links{display:flex}
+  .hero{padding:72px 0 64px}
+  .hero-inner{grid-template-columns:1.1fr .9fr;gap:48px}
+  .card-grid{grid-template-columns:repeat(3,1fr)}
+  .form-wrap{grid-template-columns:1.15fr .85fr}
+  .section{padding:68px 0}
+}
+/* ===== v2 polish ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeIn .28s ease}
+.credits{font-size:.8rem !important;color:#CFE3E0 !important;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fade-in{animation:none}html{scroll-behavior:auto}}
+.card{padding:0;overflow:hidden;gap:0}
+.card-media{position:relative;aspect-ratio:16/10;background:#EFE7D8;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.04)}
+.media-city{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);color:var(--primary-dark);font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.media-badge{position:absolute;right:12px;top:12px;background:var(--gold-soft);color:#5E4208;border:1px solid #E3CC9A;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.card-body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
+.card-body>p{color:var(--muted);font-size:.96rem}
+.card-actions{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:auto;padding-top:4px}
+.btn-details{background:#fff;border-color:var(--border);color:var(--ink);padding:12px 16px}
+.btn-details:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-soft)}
+.card .btn-card{margin-top:0}
+.card[hidden], .section[hidden]{display:none !important}
+
+/* Filter bar */
+.filter-bar{position:sticky;top:64px;z-index:90;background:rgba(251,248,243,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 0}
+.filter-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filter-group{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.filter-group::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1.5px solid var(--border);background:#fff;color:var(--ink);font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pill:hover{border-color:var(--primary);color:var(--primary-dark)}
+.pill.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.pill.city{border-style:dashed}
+.pill.city.active{border-style:solid;background:var(--gold);border-color:var(--gold);color:#1A2426}
+.filter-divider{width:1px;height:28px;background:var(--border);flex:none}
+.filter-count{margin-left:auto;font-size:.86rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.filter-empty{display:none;text-align:center;padding:40px 20px;color:var(--ink);font-weight:600}
+.filter-empty.show{display:block}
+.filter-empty button{margin-top:14px}
+#drivers{scroll-margin-top:140px}
+#trips,#stays,#hotels{scroll-margin-top:140px}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,26,28,.62);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal{background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:90vh;max-height:90dvh;overflow:auto;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(14px) scale(.98);transition:transform .22s ease;position:relative}
+.modal-backdrop.open .modal{transform:none}
+.modal-media{position:relative;aspect-ratio:16/8;background:#EFE7D8;flex:none}
+.modal-media img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:grid;place-items:center;font-weight:700}
+.modal-close:hover{background:var(--gold-soft)}
+.modal-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.modal-kicker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.modal h3{font-size:1.45rem;font-weight:800}
+.modal-desc{color:var(--muted)}
+.modal h4{margin:4px 0 6px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark)}
+.modal-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.modal-list li{display:flex;gap:9px;align-items:flex-start;color:var(--ink)}
+.modal-list li::before{content:"✓";color:var(--primary);font-weight:900;flex:none}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-box{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.modal-box p{color:var(--ink);font-weight:600;font-size:.95rem}
+.modal-pay{background:var(--primary-soft);border-color:#CFE3E0}
+.modal .price-line{margin:0}
+.modal-actions{display:flex;gap:10px;margin-top:4px;position:sticky;bottom:-24px;background:#fff;padding:12px 0 24px;margin-bottom:-24px;border-top:1px solid var(--border)}
+.modal-actions .btn{flex:1}
+body.modal-open{overflow:hidden}
+
+/* FAQ */
+.faq-list{display:grid;gap:12px;max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:750;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--primary-soft);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A4444' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:18px;transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(180deg)}
+.faq-item summary:hover{color:var(--primary-dark)}
+.faq-item p{padding:0 20px 18px;color:var(--muted)}
+
+/* WhatsApp link */
+.wa-link{display:none;margin-top:4px}
+.wa-link.show{display:inline-flex;background:#1EBE5D;color:#062E16}
+.wa-link:hover{background:#17A64F;color:#fff}
+
+/* Mobile bottom quick bar */
+.bottom-bar{display:none}
+@media (max-width:759px){
+  .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:120;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);box-shadow:0 -6px 20px rgba(26,36,38,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-bar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.78rem}
+  .bottom-bar a svg{width:22px;height:22px;stroke:var(--primary)}
+  .bottom-bar a.primary{color:#fff;background:var(--primary)}
+  .bottom-bar a.primary svg{stroke:#fff}
+  body{padding-bottom:76px}
+  .filter-bar{top:57px}
+  .filter-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .filter-inner::-webkit-scrollbar{display:none}
+  .filter-count{display:none}
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{border-radius:22px 22px 0 0;max-height:92vh;max-height:92dvh}
+  .modal-grid{grid-template-columns:1fr}
+  .card-actions{grid-template-columns:auto 1fr}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" aria-label="Main">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">ST</span><span class="brand-text">Somaliland Travel Assist</span></a>
+    <ul class="nav-links">
+      <li><a href="#drivers" data-i18n="nav.drivers">Drivers</a></li>
+      <li><a href="#trips" data-i18n="nav.trips">Day Trips</a></li>
+      <li><a href="#stays" data-i18n="nav.stays">Stays</a></li>
+      <li><a href="#hotels" data-i18n="nav.hotels">Hotels</a></li>
+      <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#form" data-i18n="nav.request">Request</a></li>
+    </ul>
+    <div class="lang-switch" role="group" aria-label="Language / Luqad / Språk">
+      <button type="button" class="lang-opt" data-lang="en" lang="en">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-opt" data-lang="so" lang="so">SO</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-opt" data-lang="no" lang="no">NO</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Demo notice -->
+<div class="demo-banner" role="note">
+  <span data-i18n="demo.text">Prototype · Example USD rates · Pay directly on arrival via USD, Zaad, or eDahab</span>
+</div>
+
+<!-- 1. Hero -->
+<header class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Hargeisa · Berbera · Somaliland</span>
+      <h1 data-i18n="hero.title">Somaliland Travel Assist</h1>
+      <p class="hero-sub" data-i18n="hero.subtitle">Safe airport pickup, trusted local drivers, verified apartments &amp; selected hotels in Hargeisa &amp; Berbera.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-i18n="hero.btn.driver" id="hero-driver-btn">Book a Driver</button>
+        <button type="button" class="btn btn-outline" data-i18n="hero.btn.stays" id="hero-stays-btn">Browse Stays</button>
+      </div>
+      <ul class="hero-points">
+        <li data-i18n="hero.p1">One local contact</li>
+        <li data-i18n="hero.p2">WhatsApp confirmation</li>
+        <li data-i18n="hero.p3">Pay on arrival</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-art" viewBox="0 0 560 420" role="img" aria-label="Illustration of Hargeisa hills and the coast at Berbera">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E3BC"/><stop offset="1" stop-color="#FBF3E2"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C7C7A"/><stop offset="1" stop-color="#0F5C5C"/></linearGradient>
+        </defs>
+        <rect width="560" height="420" fill="url(#sky)"/>
+        <circle cx="430" cy="92" r="46" fill="#C8922E"/>
+        <circle cx="430" cy="92" r="62" fill="#C8922E" opacity=".18"/>
+        <path d="M0 250 L110 150 L200 220 L300 120 L410 225 L480 175 L560 240 L560 300 L0 300 Z" fill="#C9A36A"/>
+        <path d="M0 285 L140 205 L250 275 L370 195 L470 270 L560 225 L560 320 L0 320 Z" fill="#A8834F"/>
+        <rect x="0" y="300" width="560" height="120" fill="url(#sea)"/>
+        <path d="M0 330 q35 -8 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" fill="none" stroke="#EAF6F4" stroke-width="3" opacity=".55"/>
+        <path d="M0 360 q35 -8 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" fill="none" stroke="#EAF6F4" stroke-width="3" opacity=".35"/>
+        <!-- road -->
+        <path d="M250 420 L290 300 L320 300 L380 420 Z" fill="#3A4446"/>
+        <path d="M312 420 L305 300" stroke="#FBF8F3" stroke-width="4" stroke-dasharray="12 10"/>
+        <!-- car -->
+        <g transform="translate(286 352)">
+          <rect x="0" y="14" width="74" height="26" rx="7" fill="#FFFFFF"/>
+          <path d="M10 16 L20 2 L54 2 L64 16 Z" fill="#FFFFFF"/>
+          <path d="M22 5 L36 5 L36 15 L14 15 Z" fill="#BFE0DD"/>
+          <path d="M40 5 L52 5 L60 15 L40 15 Z" fill="#BFE0DD"/>
+          <circle cx="18" cy="40" r="7" fill="#1A2426"/><circle cx="56" cy="40" r="7" fill="#1A2426"/>
+          <rect x="66" y="22" width="6" height="6" rx="2" fill="#C8922E"/>
+        </g>
+        <!-- palm -->
+        <g transform="translate(80 250)">
+          <path d="M6 70 Q10 35 4 10" stroke="#6B4A22" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M4 10 Q-25 0 -40 18 Q-15 8 4 12Z" fill="#0F5C5C"/>
+          <path d="M4 10 Q30 -6 48 8 Q24 4 6 13Z" fill="#0F5C5C"/>
+          <path d="M4 10 Q-10 -18 8 -30 Q6 -8 6 11Z" fill="#14706E"/>
+          <path d="M4 10 Q-22 -12 -30 -30 Q-6 -14 5 11Z" fill="#14706E"/>
+        </g>
+        <!-- plane -->
+        <g transform="translate(250 52) rotate(-8)" fill="#0A4444">
+          <path d="M0 8 L46 0 L52 4 L44 12 L30 12 L20 24 L14 24 L18 12 L6 14 Z"/>
+        </g>
+      </svg>
+      <span class="float-chip float-chip-1"><span class="dot"></span><b data-i18n="chip.pickup">Airport pickup</b> · ~$25</span>
+      <span class="float-chip float-chip-2"><span class="dot"></span><b data-i18n="chip.wa">WhatsApp confirmed</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Filter bar -->
+  <div class="filter-bar" id="filters">
+    <div class="container filter-inner">
+      <div class="filter-group" role="group" aria-label="Category" id="cat-filters">
+        <button type="button" class="pill active" data-cat="all" aria-pressed="true" data-i18n="filter.all">All</button>
+        <button type="button" class="pill" data-cat="drivers" aria-pressed="false" data-i18n="nav.drivers">Drivers</button>
+        <button type="button" class="pill" data-cat="trips" aria-pressed="false" data-i18n="nav.trips">Day Trips</button>
+        <button type="button" class="pill" data-cat="apartments" aria-pressed="false" data-i18n="filter.apartments">Apartments</button>
+        <button type="button" class="pill" data-cat="hotels" aria-pressed="false" data-i18n="nav.hotels">Hotels</button>
+      </div>
+      <span class="filter-divider" aria-hidden="true"></span>
+      <div class="filter-group" role="group" aria-label="City" id="city-filters">
+        <button type="button" class="pill city active" data-city="all" aria-pressed="true" data-i18n="filter.allcities">All Cities</button>
+        <button type="button" class="pill city" data-city="hargeisa" aria-pressed="false" data-i18n="city.hargeisa">Hargeisa</button>
+        <button type="button" class="pill city" data-city="berbera" aria-pressed="false" data-i18n="city.berbera">Berbera</button>
+      </div>
+      <span class="filter-count" id="filter-count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <!-- 1. Drivers -->
+  <section class="section" id="drivers">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker"><span data-i18n="sec1.kicker">Main service</span></span>
+        <h2 data-i18n="sec1.heading">1. Airport Pickup &amp; Car with Driver</h2>
+        <p class="section-sub" data-i18n="sec1.sub">Trusted local drivers who meet you at Egal International Airport and take you wherever you need.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card" data-id="s1c1" data-cat="drivers" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/driver-airport.svg" alt="Illustration of a car waiting at an airport terminal" data-i18n-alt="airport.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s1c1.name">Egal International Airport Pickup</h3>
+          <p data-i18n="s1c1.desc">Your driver meets you at arrivals and takes you safely to your stay in Hargeisa.</p>
+          <div class="price-line"><span class="price-value">~$25</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s1c1">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s1c1">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s1c2" data-cat="drivers" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/driver-hargeisa.jpg" alt="Naasa Hablood hills near Hargeisa at sunset" data-i18n-alt="hargeisa.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s1c2.name">Full-Day Driver in Hargeisa</h3>
+          <p data-i18n="s1c2.desc">A private car with driver for the whole day – errands, family visits or meetings.</p>
+          <div class="price-line"><span class="price-value">~$65/day</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s1c2">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s1c2">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s1c3" data-cat="drivers" data-city="hargeisa berbera">
+    <div class="card-media">
+      <img src="images/driver-transfer.jpg" alt="The road between Hargeisa and Berbera" data-i18n-alt="road.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.route">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s1c3.name">Hargeisa → Berbera Transfer</h3>
+          <p data-i18n="s1c3.desc">Comfortable private transfer between Hargeisa and the coast at Berbera.</p>
+          <div class="price-line"><span class="price-value">~$110</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s1c3">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s1c3">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Day trips -->
+  <section class="section alt" id="trips">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec2.kicker">With a local driver</span>
+        <h2 data-i18n="sec2.heading">2. Guided Day Trips</h2>
+        <p class="section-sub" data-i18n="sec2.sub">Day trips with a local driver-guide to Somaliland’s best-known sights.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card" data-id="s2c1" data-cat="trips" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/trip-laasgeel.jpg" alt="Ancient rock paintings at Laas Geel" data-i18n-alt="laasgeel.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s2c1.name">Laas Geel Rock Art</h3>
+          <p data-i18n="s2c1.desc">See the ancient rock paintings at Laas Geel, about an hour from Hargeisa.</p>
+          <div class="price-line"><span class="price-value">~$95</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s2c1">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s2c1">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s2c2" data-cat="trips" data-city="berbera">
+    <div class="card-media">
+      <img src="images/trip-berbera.jpg" alt="Beach on the Berbera coast" data-i18n-alt="berberabeach.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.berbera">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s2c2.name">Berbera Coast &amp; Beach</h3>
+          <p data-i18n="s2c2.desc">A day on the Gulf of Aden coast – beaches, the old town and fresh seafood.</p>
+          <div class="price-line"><span class="price-value">~$120</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s2c2">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s2c2">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s2c3" data-cat="trips" data-city="hargeisa berbera">
+    <div class="card-media">
+      <img src="images/trip-sheikh.jpg" alt="Winding mountain road in the Sheikh Mountains" data-i18n-alt="sheikh.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.sheikh">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s2c3.name">Sheikh Mountains</h3>
+          <p data-i18n="s2c3.desc">Drive up into the cooler Sheikh Mountains with views over the escarpment.</p>
+          <div class="price-line"><span class="price-value">~$105</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s2c3">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s2c3">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Apartments & villas -->
+  <section class="section" id="stays">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec3.kicker">For families</span>
+        <h2 data-i18n="sec3.heading">3. Verified Apartments &amp; Villas</h2>
+        <p class="section-sub" data-i18n="sec3.sub">Private, checked apartments and villas in Hargeisa for diaspora families staying a few weeks.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card" data-id="s3c1" data-cat="apartments" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/stay-family.svg" alt="Illustration of a furnished living room" data-i18n-alt="stay.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s3c1.name">Family Apartment, Hargeisa</h3>
+          <p data-i18n="s3c1.desc">2-bedroom furnished apartment, quiet area, generator backup.</p>
+          <div class="card-meta"><span data-i18n="s3c1.m1">2 bedrooms</span><span data-i18n="s3c1.m2">Wi-Fi</span><span data-i18n="s3c1.m3">Family friendly</span></div>
+          <div class="price-line"><span class="price-value">~$45</span><span class="price-unit" data-i18n="unit.night">/ night</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s3c1">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s3c1">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s3c2" data-cat="apartments" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/stay-villa.svg" alt="Illustration of a furnished living room" data-i18n-alt="stay.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s3c2.name">Garden Villa, Hargeisa</h3>
+          <p data-i18n="s3c2.desc">3-bedroom villa with private garden and parking, good for larger families.</p>
+          <div class="card-meta"><span data-i18n="s3c2.m1">3 bedrooms</span><span data-i18n="s3c2.m2">Garden</span><span data-i18n="s3c2.m3">Parking</span></div>
+          <div class="price-line"><span class="price-value">~$80</span><span class="price-unit" data-i18n="unit.night">/ night</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s3c2">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s3c2">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s3c3" data-cat="apartments" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/stay-city.svg" alt="Illustration of a furnished living room" data-i18n-alt="stay.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+    </div>
+    <div class="card-body">
+          <h3 data-i18n="s3c3.name">City Apartment, Hargeisa</h3>
+          <p data-i18n="s3c3.desc">Modern 1-bedroom apartment close to shops and restaurants.</p>
+          <div class="card-meta"><span data-i18n="s3c3.m1">1 bedroom</span><span data-i18n="s3c3.m2">Wi-Fi</span><span data-i18n="s3c3.m3">Central</span></div>
+          <div class="price-line"><span class="price-value">~$35</span><span class="price-unit" data-i18n="unit.night">/ night</span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s3c3">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s3c3">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Hotels -->
+  <section class="section alt" id="hotels">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec4.kicker">Add-on</span>
+        <h2 data-i18n="sec4.heading">4. Selected Partner Hotels</h2>
+        <p class="section-sub" data-i18n="sec4.sub">A few selected partner hotels in Hargeisa and Berbera, confirmed via WhatsApp.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card" data-id="s4c1" data-cat="hotels" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/hotel-a.svg" alt="Illustration of a partner hotel building" data-i18n-alt="hotel.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+      <span class="media-badge" data-i18n="hotel.exampleBadge">Example partner listing</span>
+    </div>
+    <div class="card-body">
+          <h3>Partner Hotel A</h3>
+          <p data-i18n="s4c1.desc">Business-friendly hotel in central Hargeisa.</p>
+          <div class="card-meta"><span data-i18n="hotel.pay">Pay at arrival</span><span data-i18n="hotel.confirm">WhatsApp confirmation</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s4c1">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s4c1">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s4c2" data-cat="hotels" data-city="hargeisa">
+    <div class="card-media">
+      <img src="images/hotel-b.svg" alt="Illustration of a partner hotel building" data-i18n-alt="hotel.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.hargeisa">Hargeisa</span>
+      <span class="media-badge" data-i18n="hotel.exampleBadge">Example partner listing</span>
+    </div>
+    <div class="card-body">
+          <h3>Partner Hotel B</h3>
+          <p data-i18n="s4c2.desc">Comfortable hotel popular with visiting families.</p>
+          <div class="card-meta"><span data-i18n="hotel.pay">Pay at arrival</span><span data-i18n="hotel.confirm">WhatsApp confirmation</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s4c2">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s4c2">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+        <article class="card" data-id="s4c3" data-cat="hotels" data-city="berbera">
+    <div class="card-media">
+      <img src="images/hotel-c.svg" alt="Illustration of a partner hotel building" data-i18n-alt="hotel.alt" width="960" height="600" decoding="async">
+      <span class="media-city" data-i18n="city.berbera">Hargeisa</span>
+      <span class="media-badge" data-i18n="hotel.exampleBadge">Example partner listing</span>
+    </div>
+    <div class="card-body">
+          <h3>Partner Hotel C</h3>
+          <p data-i18n="s4c3.desc">Coastal hotel in Berbera, close to the beach.</p>
+          <div class="card-meta"><span data-i18n="hotel.pay">Pay at arrival</span><span data-i18n="hotel.confirm">WhatsApp confirmation</span></div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-details" data-i18n="btn.details" data-details="s4c3">Details</button>
+        <button type="button" class="btn btn-card" data-i18n="btn.request" data-service="s4c3">Request via WhatsApp</button>
+      </div>
+    </div>
+  </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="container filter-empty" id="filter-empty">
+    <p data-i18n="filter.empty">No listings match these filters.</p>
+    <button type="button" class="btn btn-outline" id="filter-reset" data-i18n="filter.reset">Show all</button>
+  </div>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="how.kicker">Simple &amp; safe</span>
+        <h2 data-i18n="how.heading">How it works</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><h3 data-i18n="how.s1.title">Pick a service</h3><p data-i18n="how.s1.desc">Choose a driver, day trip, apartment or hotel. Each service is booked separately – no package lock-in.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3 data-i18n="how.s2.title">Fast WhatsApp confirmation</h3><p data-i18n="how.s2.desc">The local partner confirms availability and details with you on WhatsApp.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3 data-i18n="how.s3.title">Pay directly on arrival</h3><p data-i18n="how.s3.desc">Pay the local partner directly when you arrive – in USD, with Zaad or eDahab.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="faq.kicker">Good to know</span>
+        <h2 data-i18n="faq.heading">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i18n="faq.q1">How do I pay?</summary>
+          <p data-i18n="faq.a1">You pay the local partner directly when you arrive – in cash USD, or with Zaad or eDahab. Nothing is charged online.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q2">How does the WhatsApp confirmation work?</summary>
+          <p data-i18n="faq.a2">You send a request from the form. The local partner replies on WhatsApp to confirm availability, time and meeting point before your trip.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q3">Do I have to book a package?</summary>
+          <p data-i18n="faq.a3">No. Every service – driver, day trip, apartment or hotel – is booked separately. There is no package lock-in.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q4">How does airport pickup at Egal International Airport work?</summary>
+          <p data-i18n="faq.a4">Send your flight number and arrival time with the request. Your driver waits at the arrivals area and takes you to your stay in Hargeisa.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q5">Can I cancel for free?</summary>
+          <p data-i18n="faq.a5">Yes. Because you pay on arrival, you can cancel for free by sending a WhatsApp message to the local partner before your trip.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="section alt" id="form">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="form.kicker">Visual demo only</span>
+        <h2 data-i18n="form.heading">WhatsApp Request Form</h2>
+        <p class="section-sub" data-i18n="form.sub">Fill in the form to see how your WhatsApp booking message would look.</p>
+      </div>
+      <div class="form-wrap">
+        <form id="booking-form" class="booking-form" onsubmit="event.preventDefault(); showPreview();" novalidate>
+          <div class="form-field">
+            <label for="form-service" data-i18n="form.service.label">Service</label>
+            <select id="form-service" name="service">
+              <option value="s1c1" data-i18n="s1c1.name">Egal International Airport Pickup</option>
+              <option value="s1c2" data-i18n="s1c2.name">Full-Day Driver in Hargeisa</option>
+              <option value="s1c3" data-i18n="s1c3.name">Hargeisa → Berbera Transfer</option>
+              <option value="s2c1" data-i18n="s2c1.name">Laas Geel Rock Art</option>
+              <option value="s2c2" data-i18n="s2c2.name">Berbera Coast &amp; Beach</option>
+              <option value="s2c3" data-i18n="s2c3.name">Sheikh Mountains</option>
+              <option value="s3c1" data-i18n="s3c1.name">Family Apartment, Hargeisa</option>
+              <option value="s3c2" data-i18n="s3c2.name">Garden Villa, Hargeisa</option>
+              <option value="s3c3" data-i18n="s3c3.name">City Apartment, Hargeisa</option>
+              <option value="s4c1">Partner Hotel A</option>
+              <option value="s4c2">Partner Hotel B</option>
+              <option value="s4c3">Partner Hotel C</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="form-date" data-i18n="form.date.label">Date</label>
+              <input type="date" id="form-date" name="date">
+            </div>
+            <div class="form-field">
+              <label for="form-enddate" data-i18n="form.enddate.label">End date (optional)</label>
+              <input type="date" id="form-enddate" name="enddate">
+            </div>
+            <div class="form-field">
+              <label for="form-guests" data-i18n="form.guests.label">Guests</label>
+              <input type="number" id="form-guests" name="guests" min="1" max="20" value="2" inputmode="numeric">
+            </div>
+            <div class="form-field">
+              <label for="form-name" data-i18n="form.name.label">Name</label>
+              <input type="text" id="form-name" name="name" data-i18n-placeholder="form.name.ph" placeholder="Your name" autocomplete="off">
+            </div>
+            <div class="form-field full">
+              <label for="form-notes" data-i18n="form.notes.label">Notes</label>
+              <textarea id="form-notes" name="notes" data-i18n-placeholder="form.notes.ph" placeholder="Flight number, pickup time, anything else?"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit" data-i18n="form.submit">Show WhatsApp preview</button>
+          <p class="form-note" data-i18n="form.note">Demo only – nothing is sent.</p>
+        </form>
+        <div class="preview-col">
+          <div class="preview-placeholder" id="preview-placeholder" data-i18n="form.placeholder">Your WhatsApp message preview will appear here.</div>
+          <div class="wa-preview" id="wa-preview" aria-live="polite">
+            <div class="wa-header"><span class="wa-avatar" aria-hidden="true">ST</span><span data-i18n="wa.header">Somaliland Travel Assist</span></div>
+            <div class="wa-chat">
+              <div class="wa-bubble"><span id="wa-message"></span><span class="wa-time">✓✓</span></div>
+            </div>
+          </div>
+          <a class="btn wa-link" id="wa-link" href="#" target="_blank" rel="noopener" data-i18n="wa.open">Open in WhatsApp</a>
+          <p class="form-note" data-i18n="form.previewNote">Preview of the message a guest would send on WhatsApp. Nothing is sent from this page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="brand"><span class="brand-mark" aria-hidden="true" style="background:#fff;color:#0A4444">ST</span>Somaliland Travel Assist</span>
+    <p class="gold" data-i18n="footer.note">Prototype – not a live booking service.</p>
+    <p data-i18n="footer.contact">Contact: WhatsApp (placeholder) · Hargeisa, Somaliland</p>
+    <p data-i18n="footer.pay">Pay directly on arrival via USD, Zaad, or eDahab.</p>
+    <p class="credits" data-i18n="footer.credits">Photos: Wikimedia Commons – Lakmi00 (Naasa Hablood, public domain), Future Brothers Production (Berbera corridor road, public domain), Mheidegger (Laas Geel, 2024, CC BY 4.0), Aziimi11 copyrights (Clean of berbera beach, CC BY-SA 4.0), Abdifatah Y. Barwaaqo (Sheikh mountain, public domain). Illustrations made for this prototype.</p>
+  </div>
+</footer>
+
+<!-- Detail modal -->
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="detail-modal">
+    <div class="modal-media">
+      <img id="modal-img" src="images/driver-airport.svg" alt="">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-kicker">
+        <span class="city-pill" id="modal-city"></span>
+        <span class="hotel-badge" id="modal-badge" hidden data-i18n="hotel.exampleBadge">Example partner listing</span>
+      </div>
+      <h3 id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="price-line" id="modal-price-line"><span class="price-value" id="modal-price"></span><span class="price-tag" data-i18n="example.label">Example</span></div>
+      <div>
+        <h4 data-i18n="modal.included">What's included</h4>
+        <ul class="modal-list" id="modal-included"></ul>
+      </div>
+      <div class="modal-grid">
+        <div class="modal-box"><h4 data-i18n="modal.meeting">Meeting point / area</h4><p id="modal-meeting"></p></div>
+        <div class="modal-box modal-pay"><h4 data-i18n="modal.payment">Payment</h4><p data-i18n="modal.paymentText">Pay on arrival – USD, Zaad or eDahab</p></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modal-close-2" data-i18n="modal.close">Close</button>
+        <button type="button" class="btn btn-primary" id="modal-request" data-i18n="btn.request">Request via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile bottom quick bar -->
+<nav class="bottom-bar" aria-label="Quick navigation">
+  <a href="#drivers"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2"/><path d="M4 13l1.6-4.4A2 2 0 0 1 7.5 7h9a2 2 0 0 1 1.9 1.6L20 13v4H4z"/></svg><span data-i18n="nav.drivers">Drivers</span></a>
+  <a href="#stays"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="nav.stays">Stays</span></a>
+  <a href="#form" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-i18n="nav.request">Request</span></a>
+</nav>
+
+<script>
+const WHATSAPP_NUMBER = ""; // Insert Maki's WhatsApp number without +, e.g. "252634000000"
+var I18N = {
+  "btn.details": {en:"Details", so:"Faahfaahin", no:"Detaljer"},
+  "filter.all": {en:"All", so:"Dhammaan", no:"Alle"},
+  "filter.apartments": {en:"Apartments", so:"Guryaha", no:"Leiligheter"},
+  "filter.allcities": {en:"All Cities", so:"Dhammaan magaalooyinka", no:"Alle byer"},
+  "filter.empty": {en:"No listings match these filters.", so:"Ma jiraan wax u dhigma filtarradan.", no:"Ingen oppføringer passer med disse filtrene."},
+  "filter.reset": {en:"Show all", so:"Muuji dhammaan", no:"Vis alle"},
+  "filter.count": {en:"{n} listings", so:"{n} adeeg", no:"{n} oppføringer"},
+  "city.route": {en:"Hargeisa ↔ Berbera", so:"Hargeysa ↔ Berbera", no:"Hargeisa ↔ Berbera"},
+  "city.sheikh": {en:"Sheikh (from Hargeisa / Berbera)", so:"Sheekh (Hargeysa / Berbera laga bilaabo)", no:"Sheikh (fra Hargeisa / Berbera)"},
+  "nav.faq": {en:"FAQ", so:"Su'aalaha", no:"Spørsmål"},
+  "airport.alt": {en:"Illustration of a car waiting at an airport terminal", so:"Sawir muujinaya baabuur sugaya xarunta garoonka diyaaradaha", no:"Illustrasjon av en bil som venter ved en flyplassterminal"},
+  "hargeisa.alt": {en:"Naasa Hablood hills near Hargeisa at sunset", so:"Buuraha Naasa Hablood ee u dhow Hargeysa marka qorraxdu dhacayso", no:"Naasa Hablood-åsene nær Hargeisa ved solnedgang"},
+  "road.alt": {en:"The road between Hargeisa and Berbera", so:"Waddada u dhaxaysa Hargeysa iyo Berbera", no:"Veien mellom Hargeisa og Berbera"},
+  "laasgeel.alt": {en:"Ancient rock paintings at Laas Geel", so:"Sawirrada qadiimiga ah ee dhagaxa Laas Geel", no:"Gamle hulemalerier i Laas Geel"},
+  "berberabeach.alt": {en:"Beach on the Berbera coast", so:"Xeeb ku taal xeebta Berbera", no:"Strand på Berbera-kysten"},
+  "sheikh.alt": {en:"Winding mountain road in the Sheikh Mountains", so:"Waddo buureed oo qalloocan oo ku taal Buuraha Sheekh", no:"Svingete fjellvei i Sheikh-fjellene"},
+  "stay.alt": {en:"Illustration of a furnished living room", so:"Sawir muujinaya qol fadhiga oo alaabaysan", no:"Illustrasjon av en møblert stue"},
+  "hotel.alt": {en:"Illustration of a partner hotel building", so:"Sawir muujinaya dhisme huteel oo aan la shaqeyno", no:"Illustrasjon av et partnerhotell"},
+  "modal.included": {en:"What's included", so:"Waxa ku jira", no:"Dette er inkludert"},
+  "modal.meeting": {en:"Meeting point / area", so:"Goobta kulanka / aagga", no:"Møtested / område"},
+  "modal.payment": {en:"Payment", so:"Lacag-bixinta", no:"Betaling"},
+  "modal.paymentText": {en:"Pay on arrival – USD, Zaad or eDahab", so:"Bixi markaad timaaddo – USD, Zaad ama eDahab", no:"Betal ved ankomst – USD, Zaad eller eDahab"},
+  "modal.close": {en:"Close", so:"Xir", no:"Lukk"},
+  "faq.kicker": {en:"Good to know", so:"Waxaa fiican in la ogaado", no:"Greit å vite"},
+  "faq.heading": {en:"Frequently asked questions", so:"Su'aalaha inta badan la isweydiiyo", no:"Ofte stilte spørsmål"},
+  "faq.q1": {en:"How do I pay?", so:"Sideen u bixiyaa?", no:"Hvordan betaler jeg?"},
+  "faq.a1": {en:"You pay the local partner directly when you arrive – in cash USD, or with Zaad or eDahab. Nothing is charged online.", so:"Waxaad si toos ah ugu bixinaysaa lammaanaha maxalliga ah markaad timaaddo – lacag caddaan ah oo USD ah, ama Zaad ama eDahab. Wax lacag ah internetka lagama qaadayo.", no:"Du betaler den lokale partneren direkte når du kommer – kontant i USD, eller med Zaad eller eDahab. Ingenting belastes på nett."},
+  "faq.q2": {en:"How does the WhatsApp confirmation work?", so:"Sidee u shaqeysaa xaqiijinta WhatsApp?", no:"Hvordan fungerer WhatsApp-bekreftelsen?"},
+  "faq.a2": {en:"You send a request from the form. The local partner replies on WhatsApp to confirm availability, time and meeting point before your trip.", so:"Waxaad codsi ka diraysaa foomka. Lammaanaha maxalliga ah wuxuu kaga jawaabayaa WhatsApp si uu u xaqiijiyo helitaanka, waqtiga iyo goobta kulanka ka hor safarkaaga.", no:"Du sender en forespørsel fra skjemaet. Den lokale partneren svarer på WhatsApp for å bekrefte ledighet, tid og møtested før turen."},
+  "faq.q3": {en:"Do I have to book a package?", so:"Ma khasab baa inaan dalbado xirmo?", no:"Må jeg bestille en pakke?"},
+  "faq.a3": {en:"No. Every service – driver, day trip, apartment or hotel – is booked separately. There is no package lock-in.", so:"Maya. Adeeg kasta – darawal, dalxiis maalinle ah, guri ama huteel – si gooni ah ayaa loo dalbadaa. Xirmo khasab ah ma jirto.", no:"Nei. Hver tjeneste – sjåfør, dagstur, leilighet eller hotell – bestilles separat. Det er ingen pakkebinding."},
+  "faq.q4": {en:"How does airport pickup at Egal International Airport work?", so:"Sidee u shaqeysaa soo-qaadista Garoonka Caalamiga ah ee Egal?", no:"Hvordan fungerer henting på Egal internasjonale lufthavn?"},
+  "faq.a4": {en:"Send your flight number and arrival time with the request. Your driver waits at the arrivals area and takes you to your stay in Hargeisa.", so:"Ku dar lambarka duulimaadkaaga iyo waqtiga imaanshaha codsiga. Darawalkaagu wuxuu kugu sugayaa meesha imaanshaha, wuxuuna kuu geeynayaa hoygaaga Hargeysa.", no:"Send flightnummer og ankomsttid sammen med forespørselen. Sjåføren venter ved ankomstområdet og kjører deg til overnattingen din i Hargeisa."},
+  "faq.q5": {en:"Can I cancel for free?", so:"Ma bilaash baan u joojin karaa?", no:"Kan jeg avbestille gratis?"},
+  "faq.a5": {en:"Yes. Because you pay on arrival, you can cancel for free by sending a WhatsApp message to the local partner before your trip.", so:"Haa. Maadaama aad bixinayso markaad timaaddo, waxaad si bilaash ah u joojin kartaa adigoo fariin WhatsApp ah u diraya lammaanaha maxalliga ah ka hor safarkaaga.", no:"Ja. Siden du betaler ved ankomst, kan du avbestille gratis ved å sende en WhatsApp-melding til den lokale partneren før turen."},
+  "wa.open": {en:"Open in WhatsApp", so:"Ku fur WhatsApp", no:"Åpne i WhatsApp"},
+  "footer.credits": {en:"Photos: Wikimedia Commons – Lakmi00 (Naasa Hablood, public domain), Future Brothers Production (Berbera corridor road, public domain), Mheidegger (Laas Geel, 2024, CC BY 4.0), Aziimi11 copyrights (Clean of berbera beach, CC BY-SA 4.0), Abdifatah Y. Barwaaqo (Sheikh mountain, public domain). Illustrations made for this prototype.", so:"Sawirrada: Wikimedia Commons – Lakmi00 (Naasa Hablood, public domain), Future Brothers Production (waddada Berbera, public domain), Mheidegger (Laas Geel, 2024, CC BY 4.0), Aziimi11 copyrights (xeebta Berbera, CC BY-SA 4.0), Abdifatah Y. Barwaaqo (buurta Sheekh, public domain). Sawirro-muujin waxaa loo sameeyay tijaabadan.", no:"Foto: Wikimedia Commons – Lakmi00 (Naasa Hablood, public domain), Future Brothers Production (veien til Berbera, public domain), Mheidegger (Laas Geel, 2024, CC BY 4.0), Aziimi11 copyrights (stranden i Berbera, CC BY-SA 4.0), Abdifatah Y. Barwaaqo (Sheikh-fjellet, public domain). Illustrasjonene er laget for denne prototypen."},
+  "nav.drivers": {en:"Drivers", so:"Darawallada", no:"Sjåfører"},
+  "nav.trips": {en:"Day Trips", so:"Dalxiisyo maalinle ah", no:"Dagsturer"},
+  "nav.stays": {en:"Stays", so:"Hoyga", no:"Overnatting"},
+  "nav.hotels": {en:"Hotels", so:"Huteellada", no:"Hoteller"},
+  "nav.how": {en:"How it works", so:"Sida ay u shaqeyso", no:"Slik fungerer det"},
+  "nav.request": {en:"Request", so:"Codsi", no:"Forespørsel"},
+
+  "demo.badge": {en:"Prototype", so:"Tijaabo", no:"Prototype"},
+  "demo.text": {en:"Prototype · Example USD rates · Pay directly on arrival via USD, Zaad, or eDahab", so:"Tijaabo · Qiimaha USD waa tusaale · Si toos ah ugu bixi markaad timaaddo USD, Zaad ama eDahab", no:"Prototype · Eksempelpriser i USD · Betal direkte ved ankomst med USD, Zaad eller eDahab"},
+
+  "hero.eyebrow": {en:"Hargeisa · Berbera · Somaliland", so:"Hargeysa · Berbera · Somaliland", no:"Hargeisa · Berbera · Somaliland"},
+  "hero.title": {en:"Somaliland Travel Assist", so:"Somaliland Travel Assist", no:"Somaliland Travel Assist"},
+  "hero.subtitle": {en:"Safe airport pickup, trusted local drivers, verified apartments & selected hotels in Hargeisa & Berbera.", so:"Soo-qaadis ammaan ah oo garoonka diyaaradaha ah, darawallo maxalli ah oo la aamini karo, guryo la xaqiijiyay iyo huteello la doortay oo ku yaal Hargeysa iyo Berbera.", no:"Trygg flyplasshenting, pålitelige lokale sjåfører, verifiserte leiligheter og utvalgte hoteller i Hargeisa og Berbera."},
+  "hero.btn.driver": {en:"Book a Driver", so:"Dalbo darawal", no:"Bestill sjåfør"},
+  "hero.btn.stays": {en:"Browse Stays", so:"Fiiri hoyga", no:"Se overnatting"},
+  "hero.p1": {en:"One local contact", so:"Hal qof oo maxalli ah oo aad la xiriirto", no:"Én lokal kontaktperson"},
+  "hero.p2": {en:"WhatsApp confirmation", so:"Xaqiijin WhatsApp ah", no:"Bekreftelse på WhatsApp"},
+  "hero.p3": {en:"Pay on arrival", so:"Bixi markaad timaaddo", no:"Betal ved ankomst"},
+  "chip.pickup": {en:"Airport pickup", so:"Soo-qaadista garoonka", no:"Flyplasshenting"},
+  "chip.wa": {en:"WhatsApp confirmed", so:"WhatsApp lagu xaqiijiyay", no:"Bekreftet på WhatsApp"},
+
+  "example.label": {en:"Example", so:"Tusaale", no:"Eksempel"},
+  "btn.request": {en:"Request via WhatsApp", so:"Ku codso WhatsApp", no:"Be om via WhatsApp"},
+  "unit.night": {en:"/ night", so:"/ habeenkii", no:"/ natt"},
+  "city.hargeisa": {en:"Hargeisa", so:"Hargeysa", no:"Hargeisa"},
+  "city.berbera": {en:"Berbera", so:"Berbera", no:"Berbera"},
+
+  "sec1.kicker": {en:"Main service", so:"Adeegga ugu muhiimsan", no:"Hovedtjeneste"},
+  "sec1.heading": {en:"1. Airport Pickup & Car with Driver", so:"1. Soo-qaadista garoonka iyo baabuur darawal leh", no:"1. Flyplasshenting og bil med sjåfør"},
+  "sec1.sub": {en:"Trusted local drivers who meet you at Egal International Airport and take you wherever you need.", so:"Darawallo maxalli ah oo la aamini karo, oo kugu soo qaadaya Garoonka Caalamiga ah ee Egal, kuna geeya meel kasta oo aad u baahan tahay.", no:"Pålitelige lokale sjåfører som møter deg på Egal internasjonale lufthavn og kjører deg dit du skal."},
+  "s1c1.name": {en:"Egal International Airport Pickup", so:"Soo-qaadista Garoonka Caalamiga ah ee Egal", no:"Henting på Egal internasjonale lufthavn"},
+  "s1c1.desc": {en:"Your driver meets you at arrivals and takes you safely to your stay in Hargeisa.", so:"Darawalkaagu wuxuu kugu soo qaadayaa meesha imaanshaha, wuxuuna si ammaan ah kuugu geeyaa hoygaaga Hargeysa.", no:"Sjåføren møter deg ved ankomst og kjører deg trygt til overnattingen din i Hargeisa."},
+  "s1c2.name": {en:"Full-Day Driver in Hargeisa", so:"Darawal maalinta oo dhan Hargeysa", no:"Sjåfør hele dagen i Hargeisa"},
+  "s1c2.desc": {en:"A private car with driver for the whole day – errands, family visits or meetings.", so:"Baabuur gaar ah oo darawal leh maalinta oo dhan – hawlo, booqasho qoys ama kulamo.", no:"Privat bil med sjåfør hele dagen – ærender, familiebesøk eller møter."},
+  "s1c3.name": {en:"Hargeisa → Berbera Transfer", so:"Safarka Hargeysa → Berbera", no:"Transport Hargeisa → Berbera"},
+  "s1c3.desc": {en:"Comfortable private transfer between Hargeisa and the coast at Berbera.", so:"Safar gaar ah oo raaxo leh oo u dhexeeya Hargeysa iyo xeebta Berbera.", no:"Komfortabel privat transport mellom Hargeisa og kysten i Berbera."},
+
+  "sec2.kicker": {en:"With a local driver", so:"Iyadoo darawal maxalli ah la socdo", no:"Med lokal sjåfør"},
+  "sec2.heading": {en:"2. Guided Day Trips", so:"2. Dalxiisyo maalinle ah oo hagitaan leh", no:"2. Guidede dagsturer"},
+  "sec2.sub": {en:"Day trips with a local driver-guide to Somaliland’s best-known sights.", so:"Dalxiisyo maalinle ah oo leh darawal-hage maxalli ah oo ku geeya meelaha ugu caansan Somaliland.", no:"Dagsturer med lokal sjåfør og guide til Somalilands mest kjente steder."},
+  "s2c1.name": {en:"Laas Geel Rock Art", so:"Farshaxanka dhagaxa ee Laas Geel", no:"Helleristningene i Laas Geel"},
+  "s2c1.desc": {en:"See the ancient rock paintings at Laas Geel, about an hour from Hargeisa.", so:"Arag sawirrada qadiimiga ah ee dhagaxa Laas Geel, oo ku taal qiyaastii hal saac Hargeysa.", no:"Se de gamle hulemaleriene i Laas Geel, omtrent en time fra Hargeisa."},
+  "s2c2.name": {en:"Berbera Coast & Beach", so:"Xeebta iyo badda Berbera", no:"Berbera-kysten og stranden"},
+  "s2c2.desc": {en:"A day on the Gulf of Aden coast – beaches, the old town and fresh seafood.", so:"Maalin ku taal xeebta Gacanka Cadmeed – xeebo, magaalada hore iyo kalluun cusub.", no:"En dag ved Adenbukta – strender, gamlebyen og fersk sjømat."},
+  "s2c3.name": {en:"Sheikh Mountains", so:"Buuraha Sheekh", no:"Sheikh-fjellene"},
+  "s2c3.desc": {en:"Drive up into the cooler Sheikh Mountains with views over the escarpment.", so:"U kac Buuraha Sheekh ee qabow, oo leh muuqaal qurux badan.", no:"Kjør opp i de kjøligere Sheikh-fjellene med utsikt over fjellskrenten."},
+
+  "sec3.kicker": {en:"For families", so:"Qoysaska", no:"For familier"},
+  "sec3.heading": {en:"3. Verified Apartments & Villas", so:"3. Guryo iyo fiilooyin la xaqiijiyay", no:"3. Verifiserte leiligheter og villaer"},
+  "sec3.sub": {en:"Private, checked apartments and villas in Hargeisa for diaspora families staying a few weeks.", so:"Guryo iyo fiilooyin gaar ah oo la hubiyay oo ku yaal Hargeysa, loogu talagalay qoysaska qurbajoogta ah ee joogaya dhawr toddobaad.", no:"Private, kontrollerte leiligheter og villaer i Hargeisa for diaspora-familier som blir noen uker."},
+  "s3c1.name": {en:"Family Apartment, Hargeisa", so:"Guri qoys, Hargeysa", no:"Familieleilighet, Hargeisa"},
+  "s3c1.desc": {en:"2-bedroom furnished apartment, quiet area, generator backup.", so:"Guri laba qol oo jiif ah leh, alaabaysan, xaafad deggan, iyo koronto kayd ah.", no:"Møblert leilighet med 2 soverom, rolig område og reservestrøm."},
+  "s3c1.m1": {en:"2 bedrooms", so:"2 qol jiif", no:"2 soverom"},
+  "s3c1.m2": {en:"Wi-Fi", so:"Wi-Fi", no:"Wi-Fi"},
+  "s3c1.m3": {en:"Family friendly", so:"Qoysaska ku habboon", no:"Familievennlig"},
+  "s3c2.name": {en:"Garden Villa, Hargeisa", so:"Fiilo beered leh, Hargeysa", no:"Hagevilla, Hargeisa"},
+  "s3c2.desc": {en:"3-bedroom villa with private garden and parking, good for larger families.", so:"Fiilo saddex qol oo jiif ah leh, oo leh beer gaar ah iyo meel baabuur la dhigo, ku habboon qoysaska waaweyn.", no:"Villa med 3 soverom, privat hage og parkering, passer for større familier."},
+  "s3c2.m1": {en:"3 bedrooms", so:"3 qol jiif", no:"3 soverom"},
+  "s3c2.m2": {en:"Garden", so:"Beer", no:"Hage"},
+  "s3c2.m3": {en:"Parking", so:"Meel baabuur la dhigo", no:"Parkering"},
+  "s3c3.name": {en:"City Apartment, Hargeisa", so:"Guri magaalada dhexdeeda, Hargeysa", no:"Byleilighet, Hargeisa"},
+  "s3c3.desc": {en:"Modern 1-bedroom apartment close to shops and restaurants.", so:"Guri casri ah oo hal qol jiif ah leh, oo u dhow dukaamada iyo makhaayadaha.", no:"Moderne leilighet med 1 soverom nær butikker og restauranter."},
+  "s3c3.m1": {en:"1 bedroom", so:"1 qol jiif", no:"1 soverom"},
+  "s3c3.m2": {en:"Wi-Fi", so:"Wi-Fi", no:"Wi-Fi"},
+  "s3c3.m3": {en:"Central", so:"Bartamaha magaalada", no:"Sentral"},
+
+  "sec4.kicker": {en:"Add-on", so:"Adeeg dheeraad ah", no:"Tillegg"},
+  "sec4.heading": {en:"4. Selected Partner Hotels", so:"4. Huteello la doortay oo aan la shaqeyno", no:"4. Utvalgte partnerhoteller"},
+  "sec4.sub": {en:"A few selected partner hotels in Hargeisa and Berbera, confirmed via WhatsApp.", so:"Dhawr huteel oo la doortay oo ku yaal Hargeysa iyo Berbera, oo lagu xaqiijiyo WhatsApp.", no:"Noen utvalgte partnerhoteller i Hargeisa og Berbera, bekreftet via WhatsApp."},
+  "hotel.exampleBadge": {en:"Example partner listing", so:"Liis tusaale ah oo lammaane ah", no:"Eksempel på partneroppføring"},
+  "hotel.pay": {en:"Pay at arrival", so:"Bixi markaad timaaddo", no:"Betal ved ankomst"},
+  "hotel.confirm": {en:"WhatsApp confirmation", so:"Xaqiijin WhatsApp", no:"WhatsApp-bekreftelse"},
+  "s4c1.desc": {en:"Business-friendly hotel in central Hargeisa.", so:"Huteel ganacsiga ku habboon oo ku yaal bartamaha Hargeysa.", no:"Forretningsvennlig hotell sentralt i Hargeisa."},
+  "s4c2.desc": {en:"Comfortable hotel popular with visiting families.", so:"Huteel raaxo leh oo ay jecel yihiin qoysaska booqda.", no:"Komfortabelt hotell som er populært blant familier på besøk."},
+  "s4c3.desc": {en:"Coastal hotel in Berbera, close to the beach.", so:"Huteel xeebta ah oo ku yaal Berbera, oo u dhow badda.", no:"Kysthotell i Berbera, nær stranden."},
+
+  "how.kicker": {en:"Simple & safe", so:"Fudud oo ammaan ah", no:"Enkelt og trygt"},
+  "how.heading": {en:"How it works", so:"Sida ay u shaqeyso", no:"Slik fungerer det"},
+  "how.s1.title": {en:"Pick a service", so:"Dooro adeeg", no:"Velg en tjeneste"},
+  "how.s1.desc": {en:"Choose a driver, day trip, apartment or hotel. Each service is booked separately – no package lock-in.", so:"Dooro darawal, dalxiis maalinle ah, guri ama huteel. Adeeg kasta si gooni ah ayaa loo dalbadaa – xirmo khasab ah ma jirto.", no:"Velg sjåfør, dagstur, leilighet eller hotell. Hver tjeneste bestilles separat – ingen pakkebinding."},
+  "how.s2.title": {en:"Fast WhatsApp confirmation", so:"Xaqiijin degdeg ah oo WhatsApp ah", no:"Rask bekreftelse på WhatsApp"},
+  "how.s2.desc": {en:"The local partner confirms availability and details with you on WhatsApp.", so:"Lammaanaha maxalliga ah wuxuu kugula xaqiijinayaa helitaanka iyo faahfaahinta WhatsApp.", no:"Den lokale partneren bekrefter ledighet og detaljer med deg på WhatsApp."},
+  "how.s3.title": {en:"Pay directly on arrival", so:"Si toos ah u bixi markaad timaaddo", no:"Betal direkte ved ankomst"},
+  "how.s3.desc": {en:"Pay the local partner directly when you arrive – in USD, with Zaad or eDahab.", so:"Si toos ah ugu bixi lammaanaha maxalliga ah markaad timaaddo – USD, Zaad ama eDahab.", no:"Betal den lokale partneren direkte når du kommer – med USD, Zaad eller eDahab."},
+
+  "form.kicker": {en:"Visual demo only", so:"Tijaabo muuqaal ah oo keliya", no:"Kun visuell demo"},
+  "form.heading": {en:"WhatsApp Request Form", so:"Foomka codsiga WhatsApp", no:"WhatsApp-forespørselsskjema"},
+  "form.sub": {en:"Fill in the form to see how your WhatsApp booking message would look.", so:"Buuxi foomka si aad u aragto sida fariinta dalabkaaga WhatsApp u ekaan lahayd.", no:"Fyll ut skjemaet for å se hvordan bestillingsmeldingen din på WhatsApp ville sett ut."},
+  "form.service.label": {en:"Service", so:"Adeegga", no:"Tjeneste"},
+  "form.date.label": {en:"Date", so:"Taariikhda", no:"Dato"},
+  "form.enddate.label": {en:"End date (optional)", so:"Taariikhda dhammaadka (ikhtiyaari)", no:"Sluttdato (valgfritt)"},
+  "form.guests.label": {en:"Guests", so:"Martida", no:"Gjester"},
+  "form.name.label": {en:"Name", so:"Magaca", no:"Navn"},
+  "form.notes.label": {en:"Notes", so:"Faallo", no:"Merknader"},
+  "form.name.ph": {en:"Your name", so:"Magacaaga", no:"Navnet ditt"},
+  "form.notes.ph": {en:"Flight number, pickup time, anything else?", so:"Lambarka duulimaadka, waqtiga soo-qaadista, wax kale?", no:"Flightnummer, hentetid, noe annet?"},
+  "form.submit": {en:"Show WhatsApp preview", so:"Muuji horudhaca WhatsApp", no:"Vis WhatsApp-forhåndsvisning"},
+  "form.note": {en:"Demo only – nothing is sent.", so:"Tijaabo keliya – waxba lama dirayo.", no:"Kun demo – ingenting sendes."},
+  "form.placeholder": {en:"Your WhatsApp message preview will appear here.", so:"Horudhaca fariintaada WhatsApp halkan ayuu ka muuqan doonaa.", no:"Forhåndsvisningen av WhatsApp-meldingen din vises her."},
+  "form.previewNote": {en:"Preview of the message a guest would send on WhatsApp. Nothing is sent from this page.", so:"Horudhac fariinta uu martidu ku diri lahaa WhatsApp. Boggan waxba lagama diro.", no:"Forhåndsvisning av meldingen en gjest ville sendt på WhatsApp. Ingenting sendes fra denne siden."},
+  "wa.header": {en:"Somaliland Travel Assist", so:"Somaliland Travel Assist", no:"Somaliland Travel Assist"},
+  "wa.title": {en:"Booking request (demo)", so:"Codsi dalab (tijaabo)", no:"Bestillingsforespørsel (demo)"},
+  "wa.pay": {en:"Payment: directly on arrival (USD, Zaad or eDahab)", so:"Lacag-bixinta: si toos ah markaad timaaddo (USD, Zaad ama eDahab)", no:"Betaling: direkte ved ankomst (USD, Zaad eller eDahab)"},
+
+  "footer.note": {en:"Prototype – not a live booking service.", so:"Tijaabo – ma aha adeeg dalab oo dhab ah.", no:"Prototype – ikke en ekte bestillingstjeneste."},
+  "footer.contact": {en:"Contact: WhatsApp (placeholder) · Hargeisa, Somaliland", so:"Xiriir: WhatsApp (tusaale) · Hargeysa, Somaliland", no:"Kontakt: WhatsApp (plassholder) · Hargeisa, Somaliland"},
+  "footer.pay": {en:"Pay directly on arrival via USD, Zaad, or eDahab.", so:"Si toos ah ugu bixi markaad timaaddo USD, Zaad ama eDahab.", no:"Betal direkte ved ankomst med USD, Zaad eller eDahab."}
+};
+
+var LANG_KEY = 'sta-lang';
+var currentLang = 'en';
+try {
+  var saved = localStorage.getItem(LANG_KEY);
+  if (saved === 'en' || saved === 'so' || saved === 'no') currentLang = saved;
+} catch (e) {}
+
+function t(key){
+  var entry = I18N[key];
+  if (!entry) return '';
+  return entry[currentLang] || entry.en || '';
+}
+
+var previewVisible = false;
+
+function applyTranslations(){
+  document.documentElement.lang = currentLang;
+  var els = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < els.length; i++) {
+    var key = els[i].getAttribute('data-i18n');
+    if (I18N[key]) els[i].textContent = t(key);
+  }
+  var phs = document.querySelectorAll('[data-i18n-placeholder]');
+  for (var j = 0; j < phs.length; j++) {
+    var k2 = phs[j].getAttribute('data-i18n-placeholder');
+    if (I18N[k2]) phs[j].setAttribute('placeholder', t(k2));
+  }
+  var btns = document.querySelectorAll('.lang-opt');
+  for (var k = 0; k < btns.length; k++) {
+    var active = btns[k].getAttribute('data-lang') === currentLang;
+    btns[k].classList.toggle('active', active);
+    btns[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+  if (previewVisible) updatePreview();
+  if (typeof onLangChange === 'function') onLangChange();
+}
+
+function setLang(lang){
+  if (lang !== 'en' && lang !== 'so' && lang !== 'no') return;
+  currentLang = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  applyTranslations();
+}
+
+var langButtons = document.querySelectorAll('.lang-opt');
+for (var li = 0; li < langButtons.length; li++) {
+  langButtons[li].addEventListener('click', function(){ setLang(this.getAttribute('data-lang')); });
+}
+
+function fmtDate(v){
+  if (!v) return '—';
+  var p = v.split('-');
+  if (p.length !== 3) return v;
+  return currentLang === 'en' ? v : p[2] + '.' + p[1] + '.' + p[0];
+}
+
+function buildWhatsAppMessage(){
+  var sel = document.getElementById('form-service');
+  var service = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '—';
+  var lines = [
+    t('wa.title'),
+    t('form.service.label') + ': ' + service,
+    t('form.date.label') + ': ' + fmtDate(document.getElementById('form-date').value)
+  ];
+  var end = document.getElementById('form-enddate').value;
+  if (end) lines.push(t('form.enddate.label') + ': ' + fmtDate(end));
+  lines.push(t('form.guests.label') + ': ' + (document.getElementById('form-guests').value || '—'));
+  lines.push(t('form.name.label') + ': ' + ((document.getElementById('form-name').value || '').trim() || '—'));
+  var notes = (document.getElementById('form-notes').value || '').trim();
+  if (notes) lines.push(t('form.notes.label') + ': ' + notes);
+  lines.push(t('wa.pay'));
+  return lines.join('\n');
+}
+
+function updatePreview(){
+  document.getElementById('wa-message').textContent = buildWhatsAppMessage();
+}
+
+function showPreview(){
+  previewVisible = true;
+  updatePreview();
+  document.getElementById('wa-preview').classList.add('show');
+  document.getElementById('preview-placeholder').classList.add('hidden');
+}
+
+var form = document.getElementById('booking-form');
+form.addEventListener('input', function(){ if (previewVisible) updatePreview(); });
+form.addEventListener('change', function(){ if (previewVisible) updatePreview(); });
+
+function scrollToId(id){
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+var serviceBtns = document.querySelectorAll('[data-service]');
+for (var si = 0; si < serviceBtns.length; si++) {
+  serviceBtns[si].addEventListener('click', function(){
+    var sel = document.getElementById('form-service');
+    sel.value = this.getAttribute('data-service');
+    if (previewVisible) updatePreview();
+    scrollToId('form');
+    setTimeout(function(){ try { sel.focus({preventScroll:true}); } catch(e) {} }, 600);
+  });
+}
+
+document.getElementById('hero-driver-btn').addEventListener('click', function(){ scrollToId('drivers'); });
+document.getElementById('hero-stays-btn').addEventListener('click', function(){ scrollToId('stays'); });
+
+
+/* ===== v2: filters ===== */
+var filterCat = 'all', filterCity = 'all';
+var listingCards = document.querySelectorAll('article.card[data-cat]');
+var listingSections = ['drivers','trips','stays','hotels'].map(function(id){ return document.getElementById(id); });
+
+function applyFilters(){
+  var visible = 0;
+  for (var i = 0; i < listingCards.length; i++) {
+    var c = listingCards[i];
+    var okCat = filterCat === 'all' || c.getAttribute('data-cat') === filterCat;
+    var okCity = filterCity === 'all' || (' ' + c.getAttribute('data-city') + ' ').indexOf(' ' + filterCity + ' ') !== -1;
+    var show = okCat && okCity;
+    c.hidden = !show;
+    if (show) { visible++; c.classList.remove('fade-in'); void c.offsetWidth; c.classList.add('fade-in'); }
+  }
+  listingSections.forEach(function(sec){
+    if (!sec) return;
+    sec.hidden = sec.querySelectorAll('article.card[data-cat]:not([hidden])').length === 0;
+  });
+  document.getElementById('filter-empty').classList.toggle('show', visible === 0);
+  document.getElementById('filter-count').textContent = t('filter.count').replace('{n}', visible);
+  document.querySelectorAll('#cat-filters .pill').forEach(function(p){
+    var on = p.getAttribute('data-cat') === filterCat; p.classList.toggle('active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#city-filters .pill').forEach(function(p){
+    var on = p.getAttribute('data-city') === filterCity; p.classList.toggle('active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+document.querySelectorAll('#cat-filters .pill').forEach(function(p){ p.addEventListener('click', function(){ filterCat = p.getAttribute('data-cat'); applyFilters(); }); });
+document.querySelectorAll('#city-filters .pill').forEach(function(p){ p.addEventListener('click', function(){ filterCity = p.getAttribute('data-city'); applyFilters(); }); });
+document.getElementById('filter-reset').addEventListener('click', function(){ filterCat = 'all'; filterCity = 'all'; applyFilters(); });
+
+/* ===== v2: detail modal ===== */
+var DETAILS = {
+  s1c1: {inc:[["Meet & greet at arrivals","Ku soo dhaweyn meesha imaanshaha","Mottak ved ankomst"],["Private car with local driver","Baabuur gaar ah oo darawal maxalli ah leh","Privat bil med lokal sjåfør"],["Drop-off at your stay in Hargeisa","Ku dejinta hoygaaga Hargeysa","Avlevering ved overnattingen din i Hargeisa"],["Help with luggage","Caawimaad xagga shandadda","Hjelp med bagasjen"]], meet:["Arrivals hall, Egal International Airport, Hargeisa","Hoolka imaanshaha, Garoonka Caalamiga ah ee Egal, Hargeysa","Ankomsthallen, Egal internasjonale lufthavn, Hargeisa"]},
+  s1c2: {inc:[["Private car with driver for up to 8 hours","Baabuur gaar ah oo darawal leh ilaa 8 saacadood","Privat bil med sjåfør i opptil 8 timer"],["Flexible stops in Hargeisa","Joogsiyo dabacsan oo Hargeysa ah","Fleksible stopp i Hargeisa"],["Local driver who knows the city","Darawal maxalli ah oo magaalada yaqaan","Lokal sjåfør som kjenner byen"]], meet:["Pickup at your stay in Hargeisa","Soo-qaadis hoygaaga Hargeysa","Henting ved overnattingen din i Hargeisa"]},
+  s1c3: {inc:[["Private transfer, one way","Safar gaar ah, hal dhinac","Privat transport, én vei"],["About 2–3 hours by road","Qiyaastii 2–3 saacadood waddada","Omtrent 2–3 timer på veien"],["Drop-off at your stay in Berbera or Hargeisa","Ku dejinta hoygaaga Berbera ama Hargeysa","Avlevering ved overnattingen din i Berbera eller Hargeisa"]], meet:["Pickup at your stay or the airport","Soo-qaadis hoygaaga ama garoonka","Henting ved overnattingen din eller flyplassen"]},
+  s2c1: {inc:[["Return transport from Hargeisa","Gaadiid labada dhinac ah oo Hargeysa ah","Transport tur-retur fra Hargeisa"],["Local driver-guide","Darawal-hage maxalli ah","Lokal sjåfør og guide"],["Time at the rock art caves","Waqti lagu daawado godadka farshaxanka dhagaxa","Tid ved hulemaleriene"]], meet:["Pickup at your stay in Hargeisa","Soo-qaadis hoygaaga Hargeysa","Henting ved overnattingen din i Hargeisa"]},
+  s2c2: {inc:[["Return transport from Hargeisa","Gaadiid labada dhinac ah oo Hargeysa ah","Transport tur-retur fra Hargeisa"],["Beach stop and old town walk","Joogsi xeebta iyo socod magaalada hore","Strandstopp og tur i gamlebyen"],["Local driver-guide","Darawal-hage maxalli ah","Lokal sjåfør og guide"]], meet:["Pickup at your stay in Hargeisa (or Berbera)","Soo-qaadis hoygaaga Hargeysa (ama Berbera)","Henting ved overnattingen din i Hargeisa (eller Berbera)"]},
+  s2c3: {inc:[["Return transport","Gaadiid labada dhinac ah","Transport tur-retur"],["Scenic stops on the escarpment road","Joogsiyo muuqaal leh oo waddada buurta ah","Utsiktsstopp på fjellveien"],["Local driver-guide","Darawal-hage maxalli ah","Lokal sjåfør og guide"]], meet:["Pickup at your stay in Hargeisa","Soo-qaadis hoygaaga Hargeysa","Henting ved overnattingen din i Hargeisa"]},
+  s3c1: {inc:[["2 bedrooms, fully furnished","2 qol jiif, si buuxda u alaabaysan","2 soverom, fullt møblert"],["Wi-Fi and generator backup","Wi-Fi iyo koronto kayd ah","Wi-Fi og reservestrøm"],["Checked by a local contact","Waxaa hubiyay qof maxalli ah","Kontrollert av en lokal kontakt"]], meet:["Quiet residential area, Hargeisa","Xaafad deggan, Hargeysa","Rolig boligområde, Hargeisa"]},
+  s3c2: {inc:[["3 bedrooms, private garden","3 qol jiif, beer gaar ah","3 soverom, privat hage"],["Private parking","Meel baabuur la dhigo oo gaar ah","Privat parkering"],["Checked by a local contact","Waxaa hubiyay qof maxalli ah","Kontrollert av en lokal kontakt"]], meet:["Residential area, Hargeisa","Xaafad, Hargeysa","Boligområde, Hargeisa"]},
+  s3c3: {inc:[["1 bedroom, modern furnishing","1 qol jiif, alaab casri ah","1 soverom, moderne møblert"],["Wi-Fi","Wi-Fi","Wi-Fi"],["Close to shops and restaurants","U dhow dukaamada iyo makhaayadaha","Nær butikker og restauranter"]], meet:["Central Hargeisa","Bartamaha Hargeysa","Sentrum av Hargeisa"]},
+  s4c1: {inc:[["Example partner listing","Liis tusaale ah oo lammaane ah","Eksempel på partneroppføring"],["Confirmation via WhatsApp","Xaqiijin WhatsApp ah","Bekreftelse via WhatsApp"],["Pay at arrival","Bixi markaad timaaddo","Betal ved ankomst"]], meet:["Central Hargeisa","Bartamaha Hargeysa","Sentrum av Hargeisa"]},
+  s4c2: {inc:[["Example partner listing","Liis tusaale ah oo lammaane ah","Eksempel på partneroppføring"],["Confirmation via WhatsApp","Xaqiijin WhatsApp ah","Bekreftelse via WhatsApp"],["Pay at arrival","Bixi markaad timaaddo","Betal ved ankomst"]], meet:["Hargeisa","Hargeysa","Hargeisa"]},
+  s4c3: {inc:[["Example partner listing","Liis tusaale ah oo lammaane ah","Eksempel på partneroppføring"],["Confirmation via WhatsApp","Xaqiijin WhatsApp ah","Bekreftelse via WhatsApp"],["Pay at arrival","Bixi markaad timaaddo","Betal ved ankomst"]], meet:["Berbera, close to the beach","Berbera, u dhow xeebta","Berbera, nær stranden"]}
+};
+var LI = {en:0, so:1, no:2};
+var modalId = null, lastFocus = null;
+var backdrop = document.getElementById('modal-backdrop');
+
+function fillModal(id){
+  var card = document.querySelector('article.card[data-id="' + id + '"]');
+  if (!card || !DETAILS[id]) return;
+  var img = card.querySelector('.card-media img');
+  var mi = document.getElementById('modal-img');
+  mi.src = img.getAttribute('src'); mi.alt = img.getAttribute('alt');
+  var h3 = card.querySelector('h3');
+  document.getElementById('modal-title').textContent = h3.textContent;
+  document.getElementById('modal-desc').textContent = card.querySelector('.card-body > p').textContent;
+  var price = card.querySelector('.price-value');
+  var pl = document.getElementById('modal-price-line');
+  pl.style.display = price ? '' : 'none';
+  if (price) {
+    var unit = card.querySelector('.price-unit');
+    document.getElementById('modal-price').textContent = price.textContent + (unit ? ' ' + unit.textContent : '');
+  }
+  document.getElementById('modal-city').textContent = card.querySelector('.media-city').textContent;
+  document.getElementById('modal-badge').hidden = card.getAttribute('data-cat') !== 'hotels';
+  var ul = document.getElementById('modal-included');
+  ul.innerHTML = '';
+  DETAILS[id].inc.forEach(function(item){ var li = document.createElement('li'); li.textContent = item[LI[currentLang]]; ul.appendChild(li); });
+  document.getElementById('modal-meeting').textContent = DETAILS[id].meet[LI[currentLang]];
+  document.getElementById('modal-request').setAttribute('data-service', id);
+}
+
+function openModal(id, trigger){
+  modalId = id; lastFocus = trigger || document.activeElement;
+  fillModal(id);
+  backdrop.classList.add('open');
+  backdrop.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  document.getElementById('modal-close').focus();
+}
+function closeModal(){
+  backdrop.classList.remove('open');
+  backdrop.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  modalId = null;
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e) {} }
+}
+document.querySelectorAll('[data-details]').forEach(function(b){
+  b.addEventListener('click', function(){ openModal(b.getAttribute('data-details'), b); });
+});
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-close-2').addEventListener('click', closeModal);
+backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modalId) closeModal(); });
+document.getElementById('modal-request').addEventListener('click', function(){
+  var id = modalId;
+  closeModal();
+  requestService(id);
+});
+
+function requestService(id){
+  var sel = document.getElementById('form-service');
+  if (id) sel.value = id;
+  if (previewVisible) updatePreview();
+  scrollToId('form');
+  setTimeout(function(){ try { sel.focus({preventScroll:true}); } catch(e) {} }, 600);
+}
+
+/* ===== v2: WhatsApp number config ===== */
+function updateWaLink(){
+  var link = document.getElementById('wa-link');
+  var num = String(WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '');
+  if (num && previewVisible) {
+    link.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(buildWhatsAppMessage());
+    link.classList.add('show');
+  } else {
+    link.classList.remove('show');
+    link.removeAttribute('href');
+  }
+}
+form.addEventListener('submit', function(){ updateWaLink(); });
+document.getElementById('wa-link').addEventListener('click', function(e){ if (!this.getAttribute('href')) e.preventDefault(); });
+
+function onLangChange(){
+  applyFilters();
+  if (modalId) fillModal(modalId);
+  updateWaLink();
+}
+
+applyFilters();
+
+applyTranslations();
+</script>
+</body>
+</html>
