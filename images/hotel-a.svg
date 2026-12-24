@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Illustration: modern hotel building in Hargeisa">
+<defs><linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6EA"/><stop offset="1" stop-color="#F3F7F4"/></linearGradient></defs>
+<rect width="960" height="600" fill="url(#hSky)"/>
+<circle cx="140" cy="110" r="52" fill="#C8922E"/><circle cx="140" cy="110" r="76" fill="#C8922E" opacity=".16"/>
+<path d="M0 400 L180 300 L340 390 L520 290 L700 390 L860 320 L960 380 L960 460 L0 460Z" fill="#D2B585"/>
+
+<rect x="0" y="500" width="960" height="100" fill="#DDD2C0"/><rect x="0" y="540" width="960" height="60" fill="#CFC3AE"/>
+<!-- building -->
+<rect x="210" y="150" width="540" height="360" fill="#F7F1E6"/>
+<rect x="210" y="150" width="540" height="22" fill="#0F5C5C"/>
+<rect x="190" y="136" width="580" height="20" rx="6" fill="#0F5C5C"/>
+<rect x="750" y="150" width="30" height="360" fill="#D9CCB6" opacity=".35"/>
+<rect x="250" y="190" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="244" y="244" width="60" height="6" fill="#D9CCB6"/><rect x="330" y="190" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="324" y="244" width="60" height="6" fill="#D9CCB6"/><rect x="410" y="190" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="404" y="244" width="60" height="6" fill="#D9CCB6"/><rect x="490" y="190" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="484" y="244" width="60" height="6" fill="#D9CCB6"/><rect x="570" y="190" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="564" y="244" width="60" height="6" fill="#D9CCB6"/><rect x="650" y="190" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="644" y="244" width="60" height="6" fill="#D9CCB6"/><rect x="250" y="270" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="244" y="324" width="60" height="6" fill="#D9CCB6"/><rect x="330" y="270" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="324" y="324" width="60" height="6" fill="#D9CCB6"/><rect x="410" y="270" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="404" y="324" width="60" height="6" fill="#D9CCB6"/><rect x="490" y="270" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="484" y="324" width="60" height="6" fill="#D9CCB6"/><rect x="570" y="270" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="564" y="324" width="60" height="6" fill="#D9CCB6"/><rect x="650" y="270" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="644" y="324" width="60" height="6" fill="#D9CCB6"/><rect x="250" y="350" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="244" y="404" width="60" height="6" fill="#D9CCB6"/><rect x="330" y="350" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="324" y="404" width="60" height="6" fill="#D9CCB6"/><rect x="410" y="350" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="404" y="404" width="60" height="6" fill="#D9CCB6"/><rect x="490" y="350" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="484" y="404" width="60" height="6" fill="#D9CCB6"/><rect x="570" y="350" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="564" y="404" width="60" height="6" fill="#D9CCB6"/><rect x="650" y="350" width="48" height="54" rx="4" fill="#BFE0DD" stroke="#FFFFFF" stroke-width="4"/><rect x="644" y="404" width="60" height="6" fill="#D9CCB6"/>
+<!-- entrance -->
+<rect x="420" y="400" width="120" height="110" rx="6" fill="#0A4444"/>
+<rect x="476" y="400" width="6" height="110" fill="#BFE0DD"/>
+<path d="M390 400 L570 400 L550 366 L410 366Z" fill="#C8922E"/>
+<rect x="436" y="374" width="88" height="14" rx="4" fill="#FFF6E0"/>
+<g transform="translate(120 350) scale(1.05)">
+    <path d="M6 150 Q14 80 4 20" stroke="#6B4A22" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M4 20 Q-50 0 -84 36 Q-36 16 4 26Z" fill="#0F5C5C"/>
+    <path d="M4 20 Q60 -12 98 18 Q48 8 8 28Z" fill="#0F5C5C"/>
+    <path d="M4 20 Q-20 -40 16 -66 Q12 -20 8 22Z" fill="#14706E"/>
+    <path d="M4 20 Q-46 -26 -62 -62 Q-12 -30 6 24Z" fill="#14706E"/>
+    <path d="M4 20 Q40 -30 70 -44 Q30 -8 8 24Z" fill="#0F5C5C"/>
+  </g>
+<g transform="translate(840 360) scale(0.95)">
+    <path d="M6 150 Q14 80 4 20" stroke="#6B4A22" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M4 20 Q-50 0 -84 36 Q-36 16 4 26Z" fill="#0F5C5C"/>
+    <path d="M4 20 Q60 -12 98 18 Q48 8 8 28Z" fill="#0F5C5C"/>
+    <path d="M4 20 Q-20 -40 16 -66 Q12 -20 8 22Z" fill="#14706E"/>
+    <path d="M4 20 Q-46 -26 -62 -62 Q-12 -30 6 24Z" fill="#14706E"/>
+    <path d="M4 20 Q40 -30 70 -44 Q30 -8 8 24Z" fill="#0F5C5C"/>
+  </g>
+<!-- shrubs -->
+<ellipse cx="300" cy="506" rx="50" ry="18" fill="#3E8B62"/><ellipse cx="660" cy="506" rx="50" ry="18" fill="#3E8B62"/>
+</svg>
